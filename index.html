@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasymov Bishkek — Ролл-шторы и жалюзи на заказ в Бишкеке</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo-box">
+          <!-- Векторный логотип Kasymov (буква K из трех синих сегментов) -->
+          <svg viewBox="0 0 120 120" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип Kasymov">
+            <rect width="120" height="120" rx="16" fill="#FFFFFF"/>
+            <!-- Верхний левый сегмент (голубой) -->
+            <polygon points="32,20 62,20 62,45 18,45" fill="#009FE3"/>
+            <!-- Средний левый сегмент (синий) -->
+            <polygon points="32,49 62,49 62,73 18,73" fill="#0077BE"/>
+            <!-- Нижний левый сегмент (темно-синий) -->
+            <polygon points="32,77 62,77 62,102 18,102" fill="#003B8E"/>
+            <!-- Правая галочка буквы K -->
+            <polygon points="64,61 92,20 112,20 84,61 112,102 92,102" fill="#0072BC"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">KASYMOV</span>
+          <span class="brand-sub">BISHKEK • ЖАЛЮЗИ &amp; РОЛЛ-ШТОРЫ</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/kasymov_bishkek" target="_blank" rel="noopener noreferrer" class="btn-insta">
+          Instagram
+        </a>
+        <button class="btn-primary" onclick="openMeasureModal()">Бесплатный замер</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный баннер -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">Собственное производство в Бишкеке</div>
+        <h1>Современные ролл-шторы и жалюзи под размер ваших окон</h1>
+        <p>Большой выбор турецких и европейских тканей: День-Ночь (Зебра), 100% Блэкаут, римские шторы, деревянные и алюминиевые жалюзи. Бесплатный выезд дизайнера с каталогами по всему Бишкеку.</p>
+        <div class="hero-btns">
+          <a href="#catalog" class="btn-primary btn-lg">Смотреть каталог (12 видов)</a>
+          <a href="#calculator" class="btn-outline btn-lg">Рассчитать стоимость</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>300+</strong>
+            <span>оттенков тканей</span>
+          </div>
+          <div>
+            <strong>1–3 дня</strong>
+            <span>срок изготовления</span>
+          </div>
+          <div>
+            <strong>2 года</strong>
+            <span>гарантия на механизмы</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Современные рулонные шторы в интерьере">
+          <div class="hero-card-float">
+            <span class="dot-online"></span>
+            <div>
+              <strong>Выезд замерщика — 0 сом</strong>
+              <p>Привезем образцы тканей к вам домой или в офис</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Каталог товаров -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Каталог солнцезащитных систем</h2>
+          <p>Выберите модель и цвет ткани, чтобы добавить в заявку или рассчитать цену</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по названию (например: Блэкаут, Зебра)...">
+        </div>
+      </div>
+
+      <!-- Фильтр категорий -->
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="all">Все товары</button>
+        <button class="filter-btn" data-category="zebra">День-Ночь (Зебра)</button>
+        <button class="filter-btn" data-category="blackout">Блэкаут (100%)</button>
+        <button class="filter-btn" data-category="classic">Классические рулонные</button>
+        <button class="filter-btn" data-category="horizontal">Горизонтальные</button>
+        <button class="filter-btn" data-category="vertical">Вертикальные</button>
+        <button class="filter-btn" data-category="roman">Римские и Плиссе</button>
+      </div>
+
+      <!-- Сетка товаров -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Онлайн-калькулятор -->
+  <section id="calculator" class="section bg-light">
+    <div class="container">
+      <div class="calc-wrapper">
+        <div class="calc-info">
+          <h2>Онлайн-калькулятор стоимости</h2>
+          <p>Укажите примерную ширину и высоту проема в сантиметрах, выберите тип системы и сразу узнайте ориентировочную стоимость с установкой в Бишкеке.</p>
+          <ul class="calc-list">
+            <li>Точный расчет до миллиметра при бесплатном замере</li>
+            <li>Фурнитура Besta (Польша) и турецкие ткани в комплекте</li>
+            <li>Скидка от 3-х окон при заказе через сайт</li>
+          </ul>
+        </div>
+
+        <div class="calc-form">
+          <div class="form-group">
+            <label for="calcType">Тип изделия</label>
+            <select id="calcType">
+              <option value="1100">Рулонные шторы классические (от 1 100 сом/м²)</option>
+              <option value="1450">Ролл-шторы День-Ночь / Зебра (от 1 450 сом/м²)</option>
+              <option value="1650">Рулонные шторы Блэкаут 100% (от 1 650 сом/м²)</option>
+              <option value="1300">Горизонтальные алюминиевые жалюзи (от 1 300 сом/м²)</option>
+              <option value="2400">Деревянные / Бамбуковые жалюзи (от 2 400 сом/м²)</option>
+              <option value="950">Вертикальные тканевые жалюзи (от 950 сом/м²)</option>
+              <option value="2100">Римские шторы на карнизе (от 2 100 сом/м²)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calcWidth">Ширина (см)</label>
+              <input type="number" id="calcWidth" value="120" min="30" max="400">
+            </div>
+            <div class="form-group">
+              <label for="calcHeight">Высота (см)</label>
+              <input type="number" id="calcHeight" value="160" min="30" max="400">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="calcCount">Количество окон (шт.)</label>
+            <input type="number" id="calcCount" value="1" min="1" max="50">
+          </div>
+
+          <div class="calc-result-box">
+            <div>
+              <span>Итоговая стоимость:</span>
+              <strong id="calcTotal">2 784 сом</strong>
+            </div>
+            <button type="button" class="btn-primary" onclick="sendCalcToWhatsApp()">Заказать по расчету</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section id="advantages" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Почему выбирают Kasymov Bishkek</h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card">
+          <div class="adv-num">01</div>
+          <h3>Бесплатный замер и подбор</h3>
+          <p>Мастер приедет в удобное время по Бишкеку с образцами тканей, чтобы вы оценили цвет при вашем освещении.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-num">02</div>
+          <h3>Ткани с пылеотталкивающей пропиткой</h3>
+          <p>Не выгорают на ярком солнце, не притягивают пыль и легко очищаются сухой или слегка влажной губкой.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-num">03</div>
+          <h3>Монтаж без сверления окон</h3>
+          <p>Устанавливаем кассетные системы UNI на пластиковые окна с сохранением герметичности профиля.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-num">04</div>
+          <h3>Больше фото в Instagram</h3>
+          <p>Живые видеообзоры установленных объектов каждый день в профиле @kasymov_bishkek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer id="contacts" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 120 120" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" rx="14" fill="#FFFFFF"/>
+            <polygon points="32,20 62,20 62,45 18,45" fill="#009FE3"/>
+            <polygon points="32,49 62,49 62,73 18,73" fill="#0077BE"/>
+            <polygon points="32,77 62,77 62,102 18,102" fill="#003B8E"/>
+            <polygon points="64,61 92,20 112,20 84,61 112,102 92,102" fill="#0072BC"/>
+          </svg>
+          <span>KASYMOV BISHKEK</span>
+        </div>
+        <p class="footer-desc">Изготовление и установка всех видов ролл-штор и жалюзи в Бишкеке и Чуйской области.</p>
+      </div>
+
+      <div>
+        <h4>Навигация</h4>
+        <ul class="footer-links">
+          <li><a href="#catalog">Каталог продукции</a></li>
+          <li><a href="#calculator">Калькулятор цены</a></li>
+          <li><a href="#advantages">Наши преимущества</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Связь и соцсети</h4>
+        <ul class="footer-links">
+          <li>г. Бишкек, выезд по всему городу</li>
+          <li>Ежедневно с 09:00 до 20:00</li>
+          <li><a href="https://www.instagram.com/kasymov_bishkek" target="_blank" rel="noopener noreferrer">Instagram: @kasymov_bishkek</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kasymov Bishkek. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заявки на замер / заказ -->
+  <div class="modal-backdrop" id="measureModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeMeasureModal()">&times;</button>
+      <h3 id="modalTitle">Вызвать замерщика бесплатно</h3>
+      <p id="modalDesc">Оставьте контакты — мы свяжемся с вами в WhatsApp и согласуем время визита.</p>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" id="clientName" placeholder="Например: Азамат" required>
+        </div>
+        <div class="form-group">
+          <label>Номер телефона (WhatsApp)</label>
+          <input type="tel" id="clientPhone" placeholder="+996 (___) __-__-__" required>
+        </div>
+        <div class="form-group">
+          <label>Что интересует</label>
+          <input type="text" id="clientProduct" value="Бесплатный замер с каталогом">
+        </div>
+        <button type="submit" class="btn-primary btn-full">Отправить заявку в WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
